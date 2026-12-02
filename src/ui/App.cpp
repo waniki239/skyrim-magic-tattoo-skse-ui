@@ -338,16 +338,58 @@ namespace mtfui::ui {
             Toast(TF("$MTFUI_Toast_AlreadyOnHidden", name, targetName));
             return;
         }
-        game::MtfBridge::Get().Apply(targetId, name, [this, name, onPlayer = targetId == 0x14](int rc) {
-            const std::string text = rc == 1 ? TF("$MTFUI_Toast_AppliedTo", name, targetName) : TF("$MTFUI_Toast_ApplyResult", name, game::ApplyResultText(rc, onPlayer));
-            if ((rc == -6 || rc == -7) && onPlayer) {
-                Toast(text, true, T("$MTFUI_Toast_ShowOverlaySlots"), [this] { RequestTab(Tab::General); });
+        // MTF applies from its scratch cache (mtf.scratch.cached.<name>, kept in the co-save) and
+        // PapyrusUtil's in-memory copy of the file, not from the file on disk. Either can be older
+        // than the file: after loading an earlier save, after a paste or a backup restore, or after
+        // the file was edited by hand. Drop both first, as a save does, so the target gets the file
+        // as it is now. A user file wins over a built-in of the same name.
+        std::error_code ec;
+        const bool builtin = !fs::exists(cat.PresetPath(name), ec) && BuiltinNameTaken(name);
+        // Already on the target: MTF answers 0 and keeps drawing the old copy, so take it off and
+        // put it back, as a save does.
+        const bool wearing = IsApplied(name);
+        const auto target = targetId;
+        game::MtfBridge::Get().PresetChanged(name, builtin, [this, name, target, wearing] {
+            auto apply = [this, name, target, wearing] {
+                game::MtfBridge::Get().Apply(target, name, [this, name, wearing, onPlayer = target == 0x14](int rc) {
+                    std::string text;
+                    if (rc == 1) {
+                        text = wearing ? TF("$MTFUI_Toast_Reapplied", name, targetName) : TF("$MTFUI_Toast_AppliedTo", name, targetName);
+                    } else {
+                        text = TF("$MTFUI_Toast_ApplyResult", name, game::ApplyResultText(rc, onPlayer));
+                    }
+                    if ((rc == -6 || rc == -7) && onPlayer) {
+                        Toast(text, true, T("$MTFUI_Toast_ShowOverlaySlots"), [this] { RequestTab(Tab::General); });
+                    } else {
+                        Toast(text, rc < 0);
+                    }
+                    SlotUsageChanged();
+                    RefreshApplied();
+                });
+            };
+            if (wearing) {
+                game::MtfBridge::Get().Remove(target, name, std::move(apply));
             } else {
-                Toast(text, rc < 0);
+                apply();
             }
-            SlotUsageChanged();
-            RefreshApplied();
         });
+    }
+
+    void App::SaveThenApply() {
+        if (!ed.preset || ed.isNew) {
+            return;
+        }
+        const std::string name = ed.preset->name;
+        if (Dirty() && !ed.builtin) {
+            // Save re-applies a preset the target wears (unless the live preview hides it); applying again
+            // would take it off and put it back a second time.
+            const bool refreshedBySave = IsApplied(name) && !game::LivePreview::Get().IsSuspended(targetId, name);
+            // Applying after a failed save would put the old file on the target.
+            if (!Save() || refreshedBySave) {
+                return;
+            }
+        }
+        ApplyToTarget(name);
     }
 
     void App::RemoveFromTarget(const std::string& name) {
@@ -607,6 +649,16 @@ namespace mtfui::ui {
         overlayMoving_ = false;
         slotUsage_.reset();
         slotUsageBusy_ = false;
+        // MTF's scratch cache is in the co-save: this save may have brought back older copies of the presets
+        // than the files on disk. Drop them before anything re-applies a preset (the live preview cleanup below).
+        {
+            std::vector<std::pair<std::string, bool>> presets;
+            presets.reserve(library.size());
+            for (const auto& info : library) {
+                presets.emplace_back(info.name, info.builtin);
+            }
+            game::MtfBridge::Get().DropPresetCaches(std::move(presets));
+        }
         game::LivePreview::Get().Cleanup();
         holdWanted_ = 0;
         game::MtfBridge::RunOnGame([ids = settings.heldActors] { game::ReleaseLeftover({ ids.begin(), ids.end() }); });
@@ -663,8 +715,8 @@ namespace mtfui::ui {
         if (IsKeyPressed(ImGuiKey_F5, false) && !io->KeyAlt && !io->KeyShift) {
             if (ed.isNew) {
                 Toast(T("$MTFUI_Toast_SaveBeforeApply"), true);
-            } else if (!(Dirty() && !ed.builtin) || Save()) {
-                ApplyToTarget(ed.preset->name);
+            } else {
+                SaveThenApply();
             }
         } else if (io->KeyAlt && IsKeyPressed(ImGuiKey_UpArrow, false) && ed.slot > 1) {
             MoveTier(ed.slot, ed.slot - 1);

@@ -106,10 +106,7 @@ namespace mtfui::ui {
         const bool canApply = mtf && app.HasPreset() && !app.ed.isNew;
         BeginDisabled(!canApply);
         if (Button(T("$MTFUI_Target_Apply"))) {
-            // Applying after a failed save would put the old file on the target.
-            if (!(app.Dirty() && !app.ed.builtin) || app.Save()) {
-                app.ApplyToTarget(app.Preset().name);
-            }
+            app.SaveThenApply();
         }
         EndDisabled();
         if (IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {

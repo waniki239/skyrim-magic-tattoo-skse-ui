@@ -651,6 +651,20 @@ namespace mtfui::game {
         });
     }
 
+    void MtfBridge::DropPresetCaches(std::vector<std::pair<std::string, bool>> presets) {
+        if (!quest_ || presets.empty()) {
+            return;
+        }
+        RunOnGame([this, presets = std::move(presets)] {
+            for (const auto& [name, builtin] : presets) {
+                const std::string file = std::string("MagicTattoosFramework/") + (builtin ? "presets_builtin/" : "presets/") + name;
+                CallStatic("JsonUtil", "Unload", {}, RE::BSFixedString(file), false, false);
+                CallMethod(quest_, kMainQuestScript, "_invalidateScratchCache", {}, RE::BSFixedString(name));
+            }
+            logger::info("Dropped MTF's cached copies of {} preset(s)", presets.size());
+        });
+    }
+
     void MtfBridge::Apply(RE::FormID actor, const std::string& name, std::function<void(int)> done) {
         done = Guarded(std::move(done));
         RunOnGame([this, actor, name, done = std::move(done)]() mutable {

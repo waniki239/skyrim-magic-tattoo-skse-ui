@@ -115,6 +115,9 @@ namespace mtfui::ui {
 
         void SetTarget(RE::FormID id, std::string name);
         void ApplyToTarget(const std::string& name);
+        // Apply button and F5: saves unsaved edits first, then applies the open preset. When the target already
+        // wears it, Save takes it off and puts it back with the new file, so it isn't applied a second time.
+        void SaveThenApply();
         void RemoveFromTarget(const std::string& name);
         void RemoveAllFromTarget();
         void RefreshApplied();

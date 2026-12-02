@@ -1,5 +1,12 @@
 # Changelog
 
+Version 1.8.33
+
+Fix: Apply to target used MTF's cached copy of the preset, which can be older than the file (after loading an earlier save, a paste, a backup restore or a hand edit). Apply now drops MTF's and PapyrusUtil's cached copies first, as Save does, and re-applies a preset the target is already wearing so it shows the file as it is now.
+Fix: on every game load, MTF's cached copies of the library presets are dropped, so presets that were already applied in the save read their files as they are now (MTF keeps the cache in the co-save, so loading an earlier save brought an older copy back). The change shows on the next tier change; Apply or Save shows it right away.
+Fix: Apply with unsaved edits on a preset the target wears saved and then refreshed it twice (Save re-applies it already). Apply now leaves the refresh to Save in that case.
+
+
 Version 1.8.32
 
 Fix: the General tab overlay slot map follows the current target, so yellow cells show overlays other mods drew on NPCs too (NFF Adventures scars/washes, RaceMenu paint, etc.). The start slider stays player-only.

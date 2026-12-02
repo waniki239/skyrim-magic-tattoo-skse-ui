@@ -123,6 +123,7 @@ $MTFUI_Section_OpenWindow	Open in its own window
 $MTFUI_Section_WindowHelp	A larger, movable window with the same editor. Esc or the X closes it.
 $MTFUI_Toast_AlreadyOnHidden	{} is already on {}. It's hidden until the live preview stops.
 $MTFUI_Toast_AppliedTo	{}: Applied to {}
+$MTFUI_Toast_Reapplied	{}: Refreshed on {}
 $MTFUI_Toast_ApplyResult	{}: {}
 $MTFUI_Toast_ShowOverlaySlots	Show overlay slots
 $MTFUI_Toast_RemovedFrom	Removed {} from {}
