@@ -59,6 +59,10 @@ namespace mtfui::game {
         // Empties the preset loaded in MTF's MCM (the MTF preset) as the MCM's "New preset" does,
         // and repacks the presets applied to the player into the slots it held. The preset's file stays on disk.
         void ClearMcmPreset(std::function<void()> done);
+        // Drops MTF's scratch cache and PapyrusUtil's in-memory copy of each preset (name, builtin), as
+        // PresetChanged does but for many at once and without waiting. Used on game load: the scratch cache
+        // lives in the co-save, so an earlier save brings back older copies than the files on disk.
+        void DropPresetCaches(std::vector<std::pair<std::string, bool>> presets);
         // Reads overlay occupancy for actor (player or NPC). The MCM start block is only filled for the player.
         void ReadSlotUsage(RE::FormID actor, std::function<void(SlotUsage)> done);
         void ReloadVisualPacks();

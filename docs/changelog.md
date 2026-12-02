@@ -1,5 +1,12 @@
 # Changelog
 
+Version 1.9.6
+
+Fix: Apply to target used MTF's cached copy of the preset, which can be older than the file (after loading an earlier save, a paste, a backup restore or a hand edit). Apply now drops MTF's and PapyrusUtil's cached copies first, as Save does, and re-applies a preset the target is already wearing so it shows the file as it is now.
+Fix: on every game load, MTF's cached copies of the library presets are dropped, so presets that were already applied in the save read their files as they are now (MTF keeps the cache in the co-save, so loading an earlier save brought an older copy back). The change shows on the next tier change; Apply or Save shows it right away.
+Fix: Apply with unsaved edits on a preset the target wears saved and then refreshed it twice (Save re-applies it already). Apply now leaves the refresh to Save in that case.
+
+
 Version 1.9.5
 
 New: the spell picker for Cast a spell / Cast an aura lists the Magic Tattoos Spellbook spells you've learned, so one tattoo can put on another. Turn on Show awkward spells to see them. Casting them needs MTF Plugin - Skyrim 0.3.28 or later. They're marked with a warning, because two tattoos that cast each other can stay on forever.
