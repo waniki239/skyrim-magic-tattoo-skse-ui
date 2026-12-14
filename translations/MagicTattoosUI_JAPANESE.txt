@@ -1,0 +1,741 @@
+$MTFUI_Common_Cancel	キャンセル
+$MTFUI_Common_Choose	(選択)
+$MTFUI_Common_ClearStuckEffects	残ったエフェクトを消す
+$MTFUI_Common_Create	作成
+$MTFUI_Common_Edit	編集
+$MTFUI_Common_None	なし
+$MTFUI_Common_Remove	外す
+$MTFUI_Common_Restore	復元
+$MTFUI_Common_Save	保存
+$MTFUI_Common_Search	検索
+$MTFUI_Common_UsedBy	使用中
+$MTFUI_List_And	{}と{}
+$MTFUI_List_Comma	{}、{}
+$MTFUI_Area_Body	体
+$MTFUI_Area_Face	顔
+$MTFUI_Area_Hands	手
+$MTFUI_Area_Feet	足
+$MTFUI_Tier_Default	デフォルト
+$MTFUI_Tier_Numbered	ティア{}
+$MTFUI_Format_Seconds1_Fmt	%.1f 秒
+$MTFUI_Format_Milliseconds_Fmt	%d ミリ秒
+$MTFUI_Color_Palette	パレット
+$MTFUI_Param_TextHint	カンマ区切り、空欄 = すべて
+$MTFUI_Lookup_None	(なし)
+$MTFUI_Lookup_Missing	(見つからない) {}
+$MTFUI_Lookup_AllSchools	すべての系統
+$MTFUI_Lookup_AllPlugins	すべてのプラグイン
+$MTFUI_Lookup_KnownOnly	習得済みのみ
+$MTFUI_Lookup_KnownOnlyTip	プレイヤーが習得している呪文だけを表示します。ゲームのロードが必要です。
+$MTFUI_Lookup_ShowAwkward	扱いにくい呪文も表示
+$MTFUI_Lookup_ShowAwkwardTip	魔法障壁、召喚、武器召喚、術者専用の呪文(念動力、灯火)、死体向けの呪文です。タトゥーから使うとほとんど効果がないか、思った通りに動かないので、通常は隠しています。習得済みの Magic Tattoos Spellbook の呪文もここに出ます(互いにかけ合ってループすることがあります)。
+$MTFUI_Lookup_Reading	プレイヤーの呪文を読み込み中...
+$MTFUI_Lookup_NoMatch	一致する呪文がありません
+$MTFUI_Lookup_Count	呪文 {} 件
+$MTFUI_Lookup_NoSchool	系統なし
+$MTFUI_Lookup_SearchTip	名前、系統、レベル、持続時間、有害/有益、プラグインで検索します。
+$MTFUI_Lookup_ColSpell	呪文
+$MTFUI_Lookup_ColSchool	系統
+$MTFUI_Lookup_ColType	種類
+$MTFUI_Lookup_ColCost	コスト
+$MTFUI_Lookup_ColDuration	持続時間
+$MTFUI_Lookup_ColTargets	対象
+$MTFUI_Lookup_Novice	初級
+$MTFUI_Lookup_Apprentice	見習い
+$MTFUI_Lookup_Adept	熟練
+$MTFUI_Lookup_Expert	上級
+$MTFUI_Lookup_Master	達人
+$MTFUI_Lookup_Concentration	集中
+$MTFUI_Lookup_FireAndForget	単発
+$MTFUI_Lookup_Self	自分
+$MTFUI_Lookup_Touch	接触
+$MTFUI_Lookup_Aimed	照準
+$MTFUI_Lookup_TargetActor	対象の人物
+$MTFUI_Lookup_TargetLocation	対象の場所
+$MTFUI_Lookup_Type	{}、{}
+$MTFUI_Lookup_CostPerSecond	{}/秒
+$MTFUI_Lookup_Harmful	有害
+$MTFUI_Lookup_Helpful	有益
+$MTFUI_Lookup_TipSummary	{}、{}、コスト {}
+$MTFUI_Lookup_LevelSchool	{} {}
+$MTFUI_Lookup_EffectArea	範囲 {} フィート
+$MTFUI_Lookup_Duration	{} 秒
+$MTFUI_Lookup_EffectDuration	{} 秒間
+$MTFUI_Lookup_TipConcentration	集中: 発動するたびに10秒間かけ続けます。マジカはパルスごとに術者から引かれ、足りないときはマジカが回復するまでパルスが止まります。
+$MTFUI_Lookup_TipFireAndForget	単発: 発動するたびに呪文全体をかけます。タトゥーが付いている間、呪文の持続時間か詠唱時間に合わせて繰り返します。
+$MTFUI_Lookup_TipHarmful	有害: Cast an aura は着用者の味方側の人物(着用者の敵ではない人物)に当たり、着用者自身には当たりません。
+$MTFUI_Lookup_TipHelpful	有益: Cast an aura は着用者の味方側の人物(着用者の敵ではない人物)に当たり、着用者自身には当たりません。
+$MTFUI_Lookup_CaveatSummon	召喚と武器召喚は術者から出る前提の呪文なので、人物にかけてもほとんど効果がありません。
+$MTFUI_Lookup_CaveatCorpse	死体向けの呪文ですが、タトゥーのエフェクトは生きている人物にしか届きません。
+$MTFUI_Lookup_CaveatCasterOnly	術者の手や周囲を通して働く呪文なので、人物にかけても何も起きません。
+$MTFUI_Lookup_CaveatWard	魔法障壁はかけている間しか保たないので、ちらつきます。
+$MTFUI_Lookup_CaveatSpellbook	タトゥーを付けたり外したりします。付けたタトゥーがまたこのタトゥーを付けると、互いに付け合っていつまでも消えなくなることがあります。
+$MTFUI_Lookup_TipSource	提供元: {}
+$MTFUI_Severity_Error	エラー
+$MTFUI_Severity_Warning	警告
+$MTFUI_Severity_Note	注意
+$MTFUI_Thumb_Tiny_Fmt	極小
+$MTFUI_Thumb_Small_Fmt	小
+$MTFUI_Thumb_Medium_Fmt	中
+$MTFUI_Thumb_Large_Fmt	大
+$MTFUI_Thumb_ExtraLarge_Fmt	特大
+$MTFUI_NamePrompt_Hint	表示名
+$MTFUI_NamePrompt_File	ファイル: {}.json
+$MTFUI_Preset_NewName	新しいプリセット
+$MTFUI_Preset_CopyName	{} のコピー
+$MTFUI_Preset_ImportedName	読み込んだプリセット
+$MTFUI_Draft_Title	未保存の編集を復元しますか？
+$MTFUI_Draft_Text	「{}」に未保存の編集がある状態でゲームが終了しました。
+$MTFUI_Draft_SaveFirst	先に開いているプリセットを保存するか破棄してください
+$MTFUI_Draft_ThrowAway	捨てる
+$MTFUI_Unsaved_Title	未保存の変更
+$MTFUI_Unsaved_NeverSaved	「{}」は一度も保存されていません。
+$MTFUI_Unsaved_Builtin	「{}」は組み込みプリセットなので変更できませんが、編集されています。編集内容を自分用のコピーとして保存しますか？
+$MTFUI_Unsaved_Changes	「{}」に未保存の変更があります。
+$MTFUI_Unsaved_SaveAsCopy	コピーとして保存
+$MTFUI_Unsaved_Discard	破棄
+$MTFUI_Status_NoMtf	Magic Tattoos Framework が読み込まれていません。プリセットファイルの編集はできます。
+$MTFUI_Status_MtfDisabled	MTF の設定で無効になっています。タトゥーは更新されません。
+$MTFUI_Status_PreviewOn	{0} を {1} でプレビュー中
+$MTFUI_Status_LoadingTextures	テクスチャを {} 個読み込み中...
+$MTFUI_Status_Shortcuts	ショートカット\nCtrl+S  保存\nCtrl+Z / Ctrl+Y  元に戻す / やり直す\nCtrl+N  新しいプリセット\nCtrl+D  複製\nCtrl+F  プリセットを検索\nF5  ターゲットに適用\nAlt+Up / Alt+Down  選択中のティアを移動
+$MTFUI_Status_ShortcutHint	|  Ctrl+S 保存、Ctrl+Z 元に戻す、F5 適用 (マウスを乗せると詳細)
+$MTFUI_Tab_Presets	プリセット
+$MTFUI_Tab_Tattoos	タトゥー
+$MTFUI_Tab_TattoosChoosing	タトゥー (選択中)
+$MTFUI_Tab_General	一般
+$MTFUI_Tab_Plugins	プラグイン
+$MTFUI_Tab_Spells	呪文
+$MTFUI_Panels_PickHint	メニューの Magic Tattoos > Editor の「タトゥー」タブでタトゥーを選んでください
+$MTFUI_Panels_Peek	押している間だけ隠す
+$MTFUI_Panels_PeekTip	マウスボタンを押している間、他のパネルを隠します。パネルはタイトルバーをドラッグして動かせます。配置は記憶されます。
+$MTFUI_Panel_Presets	プリセット
+$MTFUI_Panel_Tiers	ティア
+$MTFUI_Panel_TierEditor	ティアエディタ
+$MTFUI_Panel_Activity	アクティビティ
+$MTFUI_Section_CloseWindows	エディタのウィンドウを閉じる
+$MTFUI_Section_OpenWindows	エディタのウィンドウを開く
+$MTFUI_Section_WindowsHelp	プリセット、ティア、ティアエディタがゲーム画面の上に別々のパネルとして開き、上部の帯にターゲットとライブプレビューが表示されます。ターゲットの周りに配置してください。配置は記憶されます。Esc か帯の X で閉じます。
+$MTFUI_Section_CloseWindow	専用ウィンドウを閉じる
+$MTFUI_Section_WindowOpen	エディタは専用ウィンドウで開いています。
+$MTFUI_Section_OpenWindow	専用ウィンドウで開く
+$MTFUI_Section_WindowHelp	同じエディタを、大きくて動かせるウィンドウで開きます。Esc か X で閉じます。
+$MTFUI_Toast_AlreadyOnHidden	{0} はすでに {1} に付いています。ライブプレビューが終わるまで隠れています。
+$MTFUI_Toast_AppliedTo	{0}: {1} に適用しました
+$MTFUI_Toast_Reapplied	{0}: {1} で更新しました
+$MTFUI_Toast_ApplyResult	{}: {}
+$MTFUI_Toast_ShowOverlaySlots	オーバーレイスロットを表示
+$MTFUI_Toast_RemovedFrom	{1} から {0} を外しました
+$MTFUI_Toast_RemovingAll	{1} からプリセットを {0} 個外しています
+$MTFUI_Toast_ClearedMtfPreset	MTF のプリセットを解除しました
+$MTFUI_Toast_ClearedNamedMtfPreset	MTF のプリセット {} を解除しました
+$MTFUI_Toast_StillReadingSlots	まだオーバーレイスロットを読み込んでいます。少し待ってからもう一度試してください
+$MTFUI_Toast_StartNotMoved	移動しません: スロット{0}からだと、プリセット用に{2}スロットが{1}個必要ですが、残りは{3}個です。プリセットを外すか、開始位置を下げてください
+$MTFUI_Toast_StartMoved	{} のオーバーレイはスロット{}から始まります
+$MTFUI_Toast_SlotCountFixed	{} {} (以前は {})
+$MTFUI_Toast_SlotCountsFixed	MTF が RaceMenu の古いオーバーレイスロット数を使っていたので更新しました: {}
+$MTFUI_Toast_SaveBeforeApply	適用する前にプリセットを保存してください
+$MTFUI_Toast_DraftRestored	{} の未保存の編集を復元しました
+$MTFUI_Toast_PresetGone	プリセット「{}」はもう存在しません
+$MTFUI_Toast_CouldNotRead	{} を読み込めませんでした: {}
+$MTFUI_Error_NotJsonObject	JSON オブジェクトではありません
+$MTFUI_Toast_OnlyOwnDelete	削除できるのは自分のプリセットだけです
+$MTFUI_Toast_DeleteFailed	削除に失敗しました: {}
+$MTFUI_Toast_Deleted	{} を削除しました。一般 > 削除したプリセット から戻せます。
+$MTFUI_Toast_CouldNotRestore	{} を復元できませんでした: {}
+$MTFUI_Toast_Undeleted	{} を復元しました
+$MTFUI_Toast_BuiltinNameRestore	「{}」は MTF の組み込みプリセットの名前なので、上書きして復元できません
+$MTFUI_Toast_CouldNotReadBackup	バックアップを読み込めませんでした: {}
+$MTFUI_Toast_RestoreFailed	復元に失敗しました: {}
+$MTFUI_Toast_RestoredKeptEdits	{} を復元しました。開いている編集はそのままです。「保存時に戻す」で復元した版を表示します。
+$MTFUI_Toast_RestoredBackup	バックアップから {} を復元しました
+$MTFUI_Toast_Exported	{} を JSON としてクリップボードにコピーしました
+$MTFUI_Toast_NothingToImport	読み込むものがありません: {}
+$MTFUI_Toast_Imported	{} を読み込みました。残すには保存してください。
+$MTFUI_Toast_CouldNotReadName	{} を読み込めませんでした
+$MTFUI_Toast_TiersCopied	{0} のティアを {1} にコピーしました。残すには保存してください。
+$MTFUI_Toast_OnlyOwnGroup	グループに入れられるのは自分のプリセットだけです
+$MTFUI_Toast_CouldNotMove	{} を移動できませんでした: {}
+$MTFUI_Toast_EnablingPlugin	MTF で {} を有効にしています
+$MTFUI_Toast_BuiltinReadOnly	組み込みプリセットは読み取り専用です。「複製」で自分用のコピーを作ってください。
+$MTFUI_Toast_BuiltinNameSave	「{}」は MTF の組み込みプリセットが使っている名前です。別の名前で複製してください。
+$MTFUI_Toast_BackupFailed	前の版をバックアップできませんでした: {}
+$MTFUI_Toast_SaveFailed	保存に失敗しました: {}
+$MTFUI_Toast_SavedHidden	{0} を保存しました。ライブプレビューが終わると {1} に再び表示されます
+$MTFUI_Toast_SavedRefreshed	{0} を保存し、{1} で更新しました
+$MTFUI_Toast_SavedReapplyFailed	保存しましたが、再適用に失敗しました: {}
+$MTFUI_Toast_Saved	{} を保存しました
+$MTFUI_Toast_ShadersCleared	{} の MTF エフェクトシェーダーを消しました
+$MTFUI_Toast_ReloadingPacks	ビジュアルパックを再読み込みしています
+$MTFUI_Toast_ShadersStopped	{} の MTF シェーダーエフェクトを止めました
+$MTFUI_Toast_AfterRestart	ゲームを再起動すると反映されます
+$MTFUI_Toast_TattooSet	{0} を {1} に設定しました
+$MTFUI_Import_NotJson	クリップボードの中身が JSON ではありません
+$MTFUI_Import_NotPreset	クリップボードの JSON は Magic Tattoos のプリセットではありません
+$MTFUI_File_Locked	ファイルを開けません (他のプログラムが使っていませんか？)
+$MTFUI_File_NotFound	ファイルが見つかりません
+$MTFUI_File_BadJson	JSON が正しくありません ({} バイト目)
+$MTFUI_File_CannotWrite	{} を書き込み用に開けません: {}
+$MTFUI_File_WriteFailed	{} の書き込みに失敗しました
+$MTFUI_File_FlushFailed	{} のフラッシュに失敗しました
+$MTFUI_File_CannotReplace	{} を置き換えられません
+$MTFUI_File_BadBackupName	このファイル名はバックアップに使えません
+$MTFUI_File_CopyFailed	{} にコピーできませんでした: {}
+$MTFUI_Target_You	自分
+$MTFUI_Target_YouNamed	自分 ({})
+$MTFUI_Target_Unnamed	名前なし
+$MTFUI_Target_Distance	{}  ({:.0f} m)
+$MTFUI_Target_Label	ターゲット
+$MTFUI_Target_Crosshair	照準: {}
+$MTFUI_Target_Console	コンソールで選択: {}
+$MTFUI_Target_Nearby	近くの人物
+$MTFUI_Target_Looking	周りを探しています...
+$MTFUI_Target_NobodyNearby	近くに誰もいません
+$MTFUI_Target_Help	ライブプレビューと適用の対象です。「照準」はメニューを開いたときに見ていた人物、「コンソールで選択」はコンソールでクリックした人物です。
+$MTFUI_Target_Hold	その場に留める
+$MTFUI_Target_HoldHelp	このメニューを開いている間、ターゲットが歩き去らないようにします。メニューを閉じるか別の人物を選ぶと、また動けるようになります。自分には効きません。
+$MTFUI_Target_LivePreview	ライブプレビュー
+$MTFUI_Target_LivePreviewHelp	編集中に、選択中のティアのタトゥー、色、パルスを MTF 自体を使ってターゲットに表示します。一時的なプリセットを使い、このメニューを閉じるかセーブをロードすると消えます。ターゲットに付いているプリセットのうち、同じタトゥーを重ねて描くもの(編集中のものを含む)は、プレビュー中は隠れて、終わると元に戻ります。
+$MTFUI_Target_WithEffects	エフェクトも
+$MTFUI_Target_WithEffectsHelp	プレビューでティアのエフェクト(光、音、呪文)も実行します。
+$MTFUI_Target_Debug	デバッグ
+$MTFUI_Target_DebugHelp	現在のターゲットに対して開いているプリセットを調べます。勝っているティアを強調し、条件とエフェクトの状態をリアルタイムで表示するアクティビティパネルを開きます。実行中はライブプレビューを止めます。
+$MTFUI_Activity_NoPreset	調べるにはプリセットを開いてください。
+$MTFUI_Activity_Help	この人物とこのプリセットだけの合否をリアルタイムで表示します。条件はエディタの現在の値(未保存の編集を含む)を使います。持続とクールダウンのタイマーは MTF から取得します。勝っているティアのエフェクトは「有効」と表示されます。行か「編集」をクリックするとそのティアを開きます。
+$MTFUI_Activity_NotApplied	(未適用)
+$MTFUI_Activity_NotAppliedTip	このプリセットはターゲットに付いていません。強調されたティアと合否は、MTF が記録しているティアではなく、今条件を評価した結果です。
+$MTFUI_Activity_TierUnknown	...
+$MTFUI_Activity_Waiting	条件を読み込み中...
+$MTFUI_Activity_CondsMet	条件を満たしています
+$MTFUI_Activity_CondsFail	条件を満たしていません
+$MTFUI_Activity_Pass	合格
+$MTFUI_Activity_Fail	不合格
+$MTFUI_Activity_Missing	見つからない
+$MTFUI_Activity_Disabled	無効
+$MTFUI_Activity_NeedsAtLeast	必要 >=
+$MTFUI_Activity_NeedsAtMost	必要 <=
+$MTFUI_Activity_ReasonConditions	条件が一致しているため勝っています
+$MTFUI_Activity_ReasonPersist	持続がこのティアを保っているため勝っています
+$MTFUI_Activity_ReasonPersistLocked	持続がロックされているため勝っています (上のティアが割り込めません)
+$MTFUI_Activity_ReasonDefault	デフォルト - 一致するティアがありません
+$MTFUI_Activity_ReasonUnknown	MTF が選んだティアです (理由は不明)
+$MTFUI_Activity_EvalDiffers	今評価すると {0} になります
+$MTFUI_Activity_EvalDiffersTip	MTF が記録しているティアが、条件とタイマーを今評価した結果と違います。持続やクールダウンが落ち着く途中や、エディタに未保存の編集があるときによく起きます。
+$MTFUI_Activity_InPersist	持続中 (残り {0}、{1})
+$MTFUI_Activity_InCool	クールダウン中 (残り {0})
+$MTFUI_Activity_Locked	ロック
+$MTFUI_Activity_Interruptible	割り込み可
+$MTFUI_Activity_Edit	編集
+$MTFUI_Activity_EditTip	このティアをエディタで開く
+$MTFUI_Activity_DefaultFallback	どのティアも一致しないときに使われます
+$MTFUI_Activity_NoEffects	エフェクトなし
+$MTFUI_Activity_EffectActive	有効
+$MTFUI_Activity_EffectIdle	待機中
+$MTFUI_Activity_EffectGated	条件待ち
+$MTFUI_Activity_Burst	(発動時のみ)
+$MTFUI_Activity_AuraIdleTier	クローク待機中 (ティアが勝っていません)
+$MTFUI_Activity_AuraNotArmed	この人物には付いていません (MTF がクロークのフラグを立てていません)
+$MTFUI_Activity_AuraNotArmedTip	エディタではティアが有効に見えても、MTF はこのターゲットにクロークをかけていません。プリセットを適用するか、適用したプリセットのエフェクトが有効になっているか確認してください。
+$MTFUI_Activity_AuraArmed	準備完了: {0} ダメージ/秒、半径 {1} フィート
+$MTFUI_Activity_AuraNoMgef	外側のクローク呪文が今この人物に付いていません
+$MTFUI_Activity_AuraNoMgefTip	MTF は遅らせてかける処理を予約します。ずっと付かない場合は、詠唱キューが処理されていない可能性があります (mtf.magic の OnUpdate)。
+$MTFUI_Activity_AuraNotInCombat	MTF のクロークは待機中: 戦闘中ではありません
+$MTFUI_Activity_AuraNotInCombatTip	これは MTF 組み込みの炎/冷気/雷のクロークで、戦闘中しかダメージを与えません。戦闘外でダメージを与えるには、Skyrim コネクタの Cast an aura を使ってください (Targets は Everyone/Allies/Enemies)。戦闘中だけにしたいなら、ティアに combat.in 条件を付けてください。
+$MTFUI_Activity_AuraNoHostiles	範囲内に敵がいません (近くの他の人物 {0} 人)
+$MTFUI_Activity_AuraNoHostilesTip	MTF のクロークのダメージは、発生元に敵対している人物にしか当たりません。訓練用の人形や友好的な NPC は、範囲内にいても無視されます。
+$MTFUI_Activity_AuraHitting	敵 {0} 人にダメージ中、最も近いのは {1} フィート
+$MTFUI_Activity_SpellAuraIdleTier	Cast an aura 待機中 (ティアが勝っていません)
+$MTFUI_Activity_SpellAuraNotArmed	この人物には付いていません (Cast an aura / Cast a spell が確保していません)
+$MTFUI_Activity_SpellAuraNotArmedTip	プリセットを適用するか、Skyrim コネクタが登録されていて、エフェクトのキーが proteux-mtf.skyrim:spell.aura になっているか確認してください。
+$MTFUI_Activity_SpellCastArmed	Cast a spell 準備完了 ({0})
+$MTFUI_Activity_SpellAuraArmed	Cast an aura 準備完了: {0}、{1} m、Targets {2}
+$MTFUI_Activity_SpellAuraNoCombatGate	戦闘の条件なし — 必要ならティアに combat.in 条件を付けてください
+$MTFUI_Activity_SpellAuraNoMatch	範囲内に Targets に合う人物がいません (近くに {0} 人、フィルター {1})
+$MTFUI_Activity_SpellAuraNoMatchTip	Cast an aura は戦闘中である必要はありません。Targets の初期値は Allies (Ally/Friend 派閥) です。敵対/ライバルの訓練用人形には Targets Enemies、中立の人形には Everyone が必要です。
+$MTFUI_Activity_SpellAuraHitting	{0} 人に命中中、最も近いのは {1} m
+$MTFUI_Activity_Log	ティアの変化
+$MTFUI_Activity_ClearLog	消去
+$MTFUI_Activity_LogEmpty	この人物とプリセットのティアはまだ変化していません。
+$MTFUI_Target_Apply	ターゲットに適用
+$MTFUI_Target_ApplyTip	必要なら保存してから、このプリセットをターゲットに適用します。外すまで MTF が付け続けます。
+$MTFUI_Target_ApplyDisabledTip	先に保存済みのプリセットを開いてください
+$MTFUI_Target_StopPreview	プレビューを止める
+$MTFUI_Applied_Count	適用中 ({})
+$MTFUI_Applied_Button	適用中
+$MTFUI_Applied_StarTip	* MTF のプリセット(MCM で読み込んだもの)もあなたに描かれています。数には含まれません。
+$MTFUI_Applied_Title	{} のプリセット
+$MTFUI_Applied_UnsavedMcm	未保存の MCM 設定
+$MTFUI_Applied_MtfPresetTag	(MTF のプリセット)
+$MTFUI_Applied_MtfPresetTip	MTF の MCM で読み込んでいるプリセットです。何が適用されていても、MTF は適用中のプリセットの下にこれを描きます。
+$MTFUI_Applied_ClearMtfPreset	MTF のプリセットを解除しますか？
+$MTFUI_Applied_ClearUnsavedMcm	MTF の MCM 設定は一度も保存されていないので、失われます。
+$MTFUI_Applied_ClearKeepsFile	プリセットファイルは残ります。MTF の MCM で読み込めば元に戻せます。
+$MTFUI_Applied_Asking	MTF に問い合わせ中...
+$MTFUI_Applied_LivePreview	ライブプレビュー (一時的)
+$MTFUI_Applied_HiddenByPreview	(プレビューで非表示)
+$MTFUI_Applied_HiddenByPreviewTip	ライブプレビューが同じタトゥーを表示している間、外しています。プレビューが終わると元に戻ります。
+$MTFUI_Applied_RemoveAll	すべて外す
+$MTFUI_Applied_ClearEffectsHelp	MTF が再生できるエフェクトシェーダー(透明化、幽霊、炎など)をターゲット上ですべて止め、透明度を元に戻します。
+$MTFUI_Apply_Applied	適用しました
+$MTFUI_Apply_Already	この人物にはすでに適用されています
+$MTFUI_Apply_NoTarget	ターゲットの人物がいません
+$MTFUI_Apply_TooManyNpcs	MTF が追跡できる NPC の数がすでに上限です
+$MTFUI_Apply_EmptyName	プリセット名が空です
+$MTFUI_Apply_Unreadable	MTF がプリセットを読み込めませんでした
+$MTFUI_Apply_NoSlots	タトゥー用の空きオーバーレイスロットがありません。{}
+$MTFUI_Apply_Truncated	オーバーレイスロットが足りないので、タトゥーの一部が切れます。{}
+$MTFUI_Apply_FixPlayer	他のプリセットを外すか、一般タブで MTF の開始スロットを下げるか、RaceMenu の ini で iNumOverlays を増やしてください
+$MTFUI_Apply_FixNpc	その人物から他のプリセットかオーバーレイを外すか、RaceMenu の ini で iNumOverlays を増やしてください
+$MTFUI_Apply_Unexpected	予期しない結果 {}
+$MTFUI_Preview_NoResponse	MTF がプレビューに応答しませんでした
+$MTFUI_Preview_WriteFailed	プレビュー用プリセットを書き込めませんでした: {}
+$MTFUI_Preview_Updating	プレビューを更新中...
+$MTFUI_Preview_Previewing	プレビュー中
+$MTFUI_Preview_HidingOne	プレビュー中 (適用中のプリセット {} 個を非表示)
+$MTFUI_Preview_HidingMany	プレビュー中 (適用中のプリセット {} 個を非表示)
+$MTFUI_Preview_Failed	プレビューに失敗しました: {}
+$MTFUI_Preview_PutBackFailed	ライブプレビューの後、{} を元に戻せませんでした
+$MTFUI_Preview_PutBackReason	{} ({})
+$MTFUI_Plugins_Intro	プラグインは、プリセットで選ぶ条件とエフェクトを追加します。オフにすると MTF はその条件の評価とエフェクトの実行をやめます。それを使うプリセットの設定はそのまま残ります。
+$MTFUI_Plugins_Search	プラグイン、条件、エフェクトを検索
+$MTFUI_Plugins_NoMtf	MTF が読み込まれていません: 切り替えできません
+$MTFUI_Plugins_ColOn	有効
+$MTFUI_Plugins_ColPlugin	プラグイン
+$MTFUI_Plugins_ColProvides	提供するもの
+$MTFUI_Plugins_CatalogOnly	カタログのみ: スクリプトが登録されていません
+$MTFUI_Plugins_CatalogOnlyTip	MTF にはこのプラグインのカタログファイルがありますが、スクリプトが登録されていません。\nプラグインの .esp が無いか、無効になっている可能性があります。
+$MTFUI_Plugins_Conditions	条件
+$MTFUI_Plugins_Effects	エフェクト
+$MTFUI_Plugins_PresetCount	プリセット {} 個
+$MTFUI_Plugins_DisabledInUse	無効だが使用中
+$MTFUI_Plugins_Unused	未使用
+$MTFUI_Plugins_NoCatalogs	MagicTattoosFramework/plugins にプラグインのカタログが見つかりません。
+$MTFUI_Slots_LivePreview	ライブプレビュー
+$MTFUI_Slots_StartsAt_Fmt	%d から開始
+$MTFUI_Slots_TipMcm	MTF のプリセット (MTF の MCM で読み込んだもの)
+$MTFUI_Slots_TipFree	空き
+$MTFUI_Slots_Tip	スロット{}: {}
+$MTFUI_Slots_TipOther	スロット{}: MTF 以外が描いたオーバーレイ\n{}
+$MTFUI_Slots_TipClash	スロット{}: {}\nMTF 以外が描いたオーバーレイの上に MTF が描いてしまいます\n{}
+$MTFUI_Slots_Needs	スロット{1}から {0} 個必要ですが、残りは {2} 個です
+$MTFUI_Slots_Used	{1} 個中 {0} 個使用中
+$MTFUI_Slots_WontMove	移動しません: MTF のプリセットと適用中のプリセットには、スロット{2}から{1}スロットが{0}個必要です。
+$MTFUI_Slots_CutOff	一部のタトゥーが切れています: MTF のプリセットと適用中のプリセットには、スロット{2}から{1}スロットが{0}個必要です。
+$MTFUI_Slots_CoveredOne	スロット{}に MTF 以外が描いたオーバーレイがあります。スロット{}からだと、MTF がその上に描いてしまいます。
+$MTFUI_Slots_CoveredMany	スロット{}に MTF 以外が描いたオーバーレイがあります。スロット{}からだと、MTF がその上に描いてしまいます。
+$MTFUI_Slots_ExposedOne	スロット{}に MTF 以外が描いたオーバーレイがあります。次にあなたに適用するプリセットはスロット{}から入るので、その上に描くことがあります。
+$MTFUI_Slots_ExposedMany	スロット{}に MTF 以外が描いたオーバーレイがあります。次にあなたに適用するプリセットはスロット{}から入るので、その上に描くことがあります。
+$MTFUI_Slots_LegendMcm	MTF のプリセット
+$MTFUI_Slots_LegendPresets	適用中のプリセット
+$MTFUI_Slots_LegendOther	MTF 以外
+$MTFUI_Slots_LegendClash	MTF が他のオーバーレイの上に描く
+$MTFUI_Recovery_Deleted	削除したプリセット
+$MTFUI_Recovery_Backups	バックアップ
+$MTFUI_Recovery_BackupsIntro	保存、削除、復元のたびに、置き換えられるファイルを残します(プリセットごとに直近10個)。
+$MTFUI_Recovery_Paste	クリップボードからプリセットを貼り付け
+$MTFUI_Recovery_PasteHelp	クリップボードのプリセット JSON (プリセットのオプションの「JSON としてコピー」など) を、未保存の新しいプリセットとして開きます。
+$MTFUI_Recovery_OpenFolder	バックアップフォルダを開く
+$MTFUI_Recovery_RestoreBackup	バックアップを復元
+$MTFUI_Recovery_NoBackups	バックアップはまだありません。
+$MTFUI_Recovery_Filter	プリセットで絞り込み
+$MTFUI_Recovery_ColPreset	プリセット
+$MTFUI_Recovery_ColSaved	保存日時
+$MTFUI_Recovery_DeletedTag	(削除済み)
+$MTFUI_Recovery_RestoreTip	{}.json をこの版で置き換えます。現在のファイルは先にバックアップされます。
+$MTFUI_General_NoMtf	MagicTattoosFramework.esp が読み込まれていないので、これらの設定は使えません。
+$MTFUI_General_NoMtfPresets	プリセットは編集できます。Data/SKSE/Plugins/StorageUtilData/MagicTattoosFramework/presets にある普通のファイルです。
+$MTFUI_General_Reading	MTF の設定を読み込み中...
+$MTFUI_General_Framework	フレームワーク
+$MTFUI_General_Enabled	有効
+$MTFUI_General_EnabledHelp	全体のスイッチです。オフの間、MTF は条件の評価とタトゥーの描画をやめます。
+$MTFUI_General_Debug	デバッグメッセージ
+$MTFUI_General_DebugHelp	Papyrus ログに追加の行を書き、通知を表示します。普段はオフにしてください。
+$MTFUI_General_Interval	更新間隔
+$MTFUI_General_IntervalHelp	MTF が条件を確認し直す間隔です。短いほど反応が速くなりますが、スクリプトの負荷が増えます。
+$MTFUI_General_SkyrimNet	SkyrimNet: 見た目の変化を記憶
+$MTFUI_General_SkyrimNetHelp	SkyrimNet による見た目の変化を、ティアが変わっても残します。
+$MTFUI_General_OverlaySlots	オーバーレイスロット
+$MTFUI_General_OverlaySlotsIntro	{} のオーバーレイスロット: RaceMenu の体、顔、手、足です。黄色のマスは MTF 以外が描いたオーバーレイ(RaceMenu のペイント、NFF Adventures の傷や汚れ、他の MOD)です。自分の場合は、それと重ならないように MTF のブロックの開始位置を選んでください。
+$MTFUI_General_OverlaySlotsHelp	この図は現在のターゲットに合わせて変わります。\n\n自分の場合: MTF はまず MTF のプリセット(MCM で読み込んだもの。「適用中」から解除できます)の場所を確保し、その上に適用中のプリセットを順に重ねます。開始位置を変えると、ティアはそのままで全部が移動します。\n\nNPC の場合: 開始位置のスライダーはありません。MTF はすでに使われている一番上のスロットの上にタトゥーを重ねるので、黄色のマスは他の MOD (または前のタトゥー) が使っている場所を示します。\n\nスロットを増やすには: 数は RaceMenu のものです。Data/SKSE/Plugins/skee64_custom.ini をテキストエディタで開き (MTF に付属しています。無ければ作ってください)、[Overlays] の bPlayerOnly=0 はそのままで、次の行を追加または変更します:\n\n[Overlays/Body]\niNumOverlays=12\n[Overlays/Face]\niNumOverlays=6\n[Overlays/Hands]\niNumOverlays=6\n[Overlays/Feet]\niNumOverlays=6\n\nその後ゲームを再起動してください。RaceMenu は起動時にしか読み込みません。このファイルは MTF に付属しているので、MOD マネージャーが変更を警告したり、MTF の更新で上書きされたりすることがあります。自分用のコピーを小さな別の MOD に入れて、競合で勝たせておくと安全です。
+$MTFUI_General_ReadingSlots	オーバーレイスロットを読み込み中...
+$MTFUI_General_VisualPacks	ビジュアルパック
+$MTFUI_General_PackCount	MTF が読み込んだパック {} 個、ディスク上に {} 個
+$MTFUI_General_ReloadPacks	パックを再読み込み
+$MTFUI_General_ReloadPacksHelp	ビジュアルパックの JSON を入れたり編集したりした後、再起動せずに反映するときに使います。
+$MTFUI_General_Rescan	ロードのたびに再スキャン
+$MTFUI_General_Target	ターゲット
+$MTFUI_General_CurrentTarget	現在のターゲット: {}
+$MTFUI_General_RemoveAll	プリセットをすべて外す
+$MTFUI_General_ClearEffectsHelp	ティアが終わった後も残っている MTF の発光やシェーダーエフェクトを止めます。
+$MTFUI_General_ThisMenu	このメニュー
+$MTFUI_General_ThumbSize	サムネイルの大きさ
+$MTFUI_General_Pause	ウィンドウを開いている間ゲームを一時停止
+$MTFUI_General_SplitPanels	専用ウィンドウでパネルを分ける
+$MTFUI_General_SplitPanelsHelp	大きなタブ付きのウィンドウ1つではなく、プリセット、ティア、ティアエディタをそれぞれ別のウィンドウにして、ターゲットの周りに配置できるようにします。
+$MTFUI_General_ResetLayout	パネルの配置をリセット
+$MTFUI_General_Opacity	ウィンドウの不透明度
+$MTFUI_General_OpacityHelp	専用ウィンドウとそのパネルの背景の不透明度です。下げるとターゲットが透けて見えます。
+$MTFUI_General_ClearCache	テクスチャキャッシュを消去
+$MTFUI_General_ClearCacheHelp	テクスチャファイルを差し替えた後に、タトゥーのサムネイルをディスクから読み込み直します。
+$MTFUI_Picker_NotInstalled	{} (未インストール)
+$MTFUI_Picker_PluginDisabled	{} (MTF で無効)
+$MTFUI_Condition_TierName	ティア名
+$MTFUI_Condition_TierNameHint	任意、例: 温まり中
+$MTFUI_Condition_TierNameHelp	この一覧と MTF のメニューで自分が分かるようにするためだけのものです。
+$MTFUI_Condition_All	すべて満たす
+$MTFUI_Condition_Any	どれかを満たす
+$MTFUI_Condition_Or	または
+$MTFUI_Condition_And	かつ
+$MTFUI_Condition_Sentence	着用者: {}
+$MTFUI_Condition_Add	条件を追加
+$MTFUI_Condition_AddAnother	条件をさらに追加
+$MTFUI_Condition_NoneHint	条件が無いと、このティアは有効になりません。
+$MTFUI_Look_SameAsDefault	デフォルトと同じ
+$MTFUI_Look_NoTattoo	タトゥーなし
+$MTFUI_Look_Choose	選ぶ
+$MTFUI_Look_PackOption	{} ({})
+$MTFUI_Look_Browse	タトゥーを探す...
+$MTFUI_Look_Description	説明
+$MTFUI_Look_NoneShown	このティアではタトゥーは表示されず、エフェクトだけが実行されます。
+$MTFUI_Look_NotFound	インストールされているパックにタトゥーが見つかりません。
+$MTFUI_Look_Layers	レイヤー
+$MTFUI_Look_Layer	レイヤー {}
+$MTFUI_Look_CopyLayer	レイヤーをコピー
+$MTFUI_Look_PasteLayer	レイヤーを貼り付け
+$MTFUI_Look_ColorsToAll	このレイヤーの色をすべてのレイヤーに使う
+$MTFUI_Look_Tint	色合い
+$MTFUI_Look_TintHelp	タトゥー本来の色に掛け合わせます。白なら元のインクの色のままです。
+$MTFUI_Look_ToAll	すべてに
+$MTFUI_Look_ToAllTip	この色合いをすべてのレイヤーに適用します。レイヤーの見出しを右クリックすると、レイヤー全体をコピー・貼り付けできます。
+$MTFUI_Look_Opacity	不透明度
+$MTFUI_Look_OpacityHelp	このレイヤーのインクの濃さです。100% で完全に不透明、0% でレイヤーが隠れます。
+$MTFUI_Look_GlowColor	発光色
+$MTFUI_Look_GlowColorHelp	タトゥーが放つ光の色です。黒にすると、強さに関係なく光りません。
+$MTFUI_Look_GlowStrength	発光の強さ
+$MTFUI_Look_GlowStrengthHelp	0 = 発光なし。パルスはこの値を変化させます。
+$MTFUI_Pulse_Copy	パルスをコピー
+$MTFUI_Pulse_Paste	パルスを貼り付け
+$MTFUI_Pulse_Speed	速さ
+$MTFUI_Pulse_PerSecond_Fmt	毎秒 %.2f 回
+$MTFUI_Pulse_Off_Fmt	オフ
+$MTFUI_Pulse_SpeedHelp	1秒あたりのパルスの回数です。0 でパルスがオフになります。
+$MTFUI_Pulse_Depth	深さ
+$MTFUI_Pulse_DepthHelp	発光がピークからどこまで暗くなるかです。100% なら一番低いところで完全に消えます。
+$MTFUI_Pulse_Pause	間隔
+$MTFUI_Pulse_NoPause_Fmt	なし
+$MTFUI_Pulse_PauseHelp	周期と周期の間に、一番低いところで休む秒数です。
+$MTFUI_Pulse_Shape	波形
+$MTFUI_Pulse_Smooth	なめらか (組み込み)
+$MTFUI_Pulse_ShapeHelp	曲線は MagicTattoosFramework/waveforms/*.json から読み込みます。
+$MTFUI_Pulse_NoGlow	パルスは発光を変化させますが、発光の強さが 0 より大きいレイヤーがありません (外見タブ)。
+$MTFUI_Effects_DefaultIntro	どのティアも一致しない間に実行されるエフェクトです。
+$MTFUI_Effects_TierIntro	このティアが有効な間に実行されるエフェクトです。
+$MTFUI_Effects_Burst	有効になったとき1回だけ: {}
+$MTFUI_Effects_Add	エフェクトを追加
+$MTFUI_Effects_OverCap	MTF 自身のメニューには最初の {} 個しか表示されません。
+$MTFUI_Timing_Hours	時間
+$MTFUI_Timing_Minutes	分
+$MTFUI_Timing_DefaultNone	デフォルトには有効化が無いので、タイミングもありません。
+$MTFUI_Timing_Stay	有効なまま保つ時間
+$MTFUI_Timing_StayHelp	一度有効になると、条件を満たさなくなってもこの時間(ゲーム内時間)ティアが続きます。0 = 条件を満たしている間だけ。
+$MTFUI_Timing_Interrupt	上のティアが割り込める
+$MTFUI_Timing_InterruptHelp	このティアが残っている間に、上のティアの条件が満たされたら、そちらに切り替えます。
+$MTFUI_Timing_Cooldown	クールダウン
+$MTFUI_Timing_CooldownHelp	ティアが終わった後、この時間は再び有効になりません。0 = クールダウンなし。
+$MTFUI_Inspector_NoPreset	ティアを編集するにはプリセットを開いてください。
+$MTFUI_Inspector_TierTitle	ティア{}: {}
+$MTFUI_Inspector_Priority	優先度 {0}/{1}
+$MTFUI_Inspector_TabCondition	条件
+$MTFUI_Inspector_TabLook	外見
+$MTFUI_Inspector_TabPulse	パルス
+$MTFUI_Inspector_TabEffects	エフェクト
+$MTFUI_Inspector_TabEffectsCount	エフェクト ({})
+$MTFUI_Inspector_TabTiming	タイミング
+$MTFUI_Library_MoveToGroup	グループへ移動
+$MTFUI_Library_NewGroupItem	新しいグループ...
+$MTFUI_Library_RemoveFromGroup	グループから外す
+$MTFUI_Library_BuiltinMenu	組み込み
+$MTFUI_Library_DragToGroup	{} をグループへ移動
+$MTFUI_Library_FileTip	{}.json
+$MTFUI_Library_FileTipApplied	{}.json\n現在のターゲットに適用中
+$MTFUI_Library_OnMarker	適用中
+$MTFUI_Library_RemoveFromTarget	ターゲットから外す
+$MTFUI_Library_DuplicateItem	複製...
+$MTFUI_Library_CopyTiersFrom	ティアをコピー元から取り込む
+$MTFUI_Library_CopyTiersNote	このプリセットのデフォルトのタトゥーは残します
+$MTFUI_Library_DeleteItem	削除...
+$MTFUI_Library_NameTitle	プリセット名
+$MTFUI_Library_Search	プリセットを検索
+$MTFUI_Library_New	新規
+$MTFUI_Library_DefaultName	マイプリセット
+$MTFUI_Library_Duplicate	複製
+$MTFUI_Library_Ungrouped	グループなし
+$MTFUI_Library_BuiltinHeader	組み込み (読み取り専用)
+$MTFUI_Library_Empty	プリセットはまだありません。「新規」をクリックして作成してください。
+$MTFUI_Library_NewGroupTitle	新しいグループ
+$MTFUI_Library_GroupHint	グループ名
+$MTFUI_Library_Move	移動
+$MTFUI_Library_DeleteTitle	プリセットを削除しますか？
+$MTFUI_Library_DeleteQuestion	「{}」を削除しますか？
+$MTFUI_Library_DeleteNote	一般 > 削除したプリセット から戻せます。
+$MTFUI_Library_Delete	削除
+$MTFUI_TierMenu_MoveUp	上へ移動
+$MTFUI_TierMenu_MoveDown	下へ移動
+$MTFUI_TierMenu_Clear	ティアを空にする
+$MTFUI_TierMenu_Copy	ティアをコピー
+$MTFUI_TierMenu_Paste	貼り付け
+$MTFUI_TierMenu_PasteWhole	ティア全体
+$MTFUI_TierMenu_PasteLook	外見のみ (タトゥー、レイヤー、パルス)
+$MTFUI_TierMenu_PasteConditions	条件のみ
+$MTFUI_TierMenu_PasteEffects	エフェクトのみ
+$MTFUI_TierMenu_PasteTiming	タイミングのみ
+$MTFUI_TierMenu_CopyLookFrom	外見をコピー元から取り込む
+$MTFUI_Tiers_DragMove	{} を移動
+$MTFUI_Tiers_RowTitle	#{}  {}
+$MTFUI_Tiers_ErrorOne	エラー {} 件
+$MTFUI_Tiers_ErrorMany	エラー {} 件
+$MTFUI_Tiers_WarningOne	警告 {} 件
+$MTFUI_Tiers_WarningMany	警告 {} 件
+$MTFUI_Tiers_UnusedSummary	未使用です。選んで条件を追加すると新しいティアになります。
+$MTFUI_Tiers_PickPreset	一覧からプリセットを選ぶか、「新規」をクリックしてください。
+$MTFUI_Tiers_Explainer	プリセットは、デフォルトの外見と、それを変えるティアの段で構成されます。MTF は上からティアを確認し、最初に条件が一致したティアでタトゥーの外見とエフェクトが決まります。どれも一致しなければデフォルトが使われます。
+$MTFUI_Tiers_Base	ベース
+$MTFUI_Tiers_BaseHelp	デフォルトはベースの外見を決めます。タトゥーを「デフォルトと同じ」にしたティアはこれを基にし、どのティアも一致しないときはこれが表示されます。
+$MTFUI_Tiers_Header	ティア (上が優先)
+$MTFUI_Tiers_HeaderHelp	ティアをドラッグするか、選んで Alt+Up / Alt+Down を押すと優先度を変えられます。右クリックでコピー、貼り付け、空にするができます。条件を満たした最初のティアが表示され、どれも満たさないときはデフォルトが使われます。
+$MTFUI_Tiers_Extra	追加のティア (MTF のメニューに無いもの)
+$MTFUI_Tiers_ExtraHelp	MTF は他のティアと同じように確認しますが、MTF 自身のメニューには最初の {} 個しか表示されないので、ここで編集してください。MTF のメニューから保存しても残ります。
+$MTFUI_Tiers_Add	ティアを追加
+$MTFUI_Gradient_TierName	{} {}
+$MTFUI_Gradient_Open	グラデーションティア...
+$MTFUI_Gradient_OpenHelp	体力などの1つの値からティアの段を作り、タトゥーの色が体力バーのようにその値に合わせて変わるようにします。
+$MTFUI_Gradient_Title	グラデーションティア
+$MTFUI_Gradient_Intro	MTF は値をそのまま色に対応させられないので、値の段階ごとに1つずつティアを作り、それぞれを指定した色の間の色にします。プリセットのトランジションで隣のティアとの間がクロスフェードします。
+$MTFUI_Gradient_FromSaved	このプリセットのティアを作ったときの設定です。
+$MTFUI_Gradient_FromSavedEdited	このプリセットのティアを作ったときの設定ですが、その後ティアが変更されています。もう一度ティアを作ると、その変更は置き換えられます。
+$MTFUI_Gradient_FromTiers	このプリセットのティアから読み取った設定です。色は範囲の両端と中央から取っているので、もう一度ティアを作る前に確認してください。
+$MTFUI_Gradient_Condition	値
+$MTFUI_Gradient_NoCondition	しきい値のスライダーを持つ条件がインストールされていません。
+$MTFUI_Gradient_Below	未満 (ティア1 = 最低)
+$MTFUI_Gradient_Above	以上 (ティア1 = 最高)
+$MTFUI_Gradient_DirectionHelp	条件がどちら向きに比べるかです。「Below Health %」なら未満、「Above Health %」なら以上です。どちらでも色は同じで、条件に合わせるだけです。
+$MTFUI_Gradient_Range	範囲
+$MTFUI_Gradient_From_Fmt	%d から
+$MTFUI_Gradient_To_Fmt	%d まで
+$MTFUI_Gradient_Steps	ティア数
+$MTFUI_Gradient_StepsInfo	ティア {} 個とデフォルト、1つあたり約 {}
+$MTFUI_Gradient_PastMenu	MTF 自身のメニューには最初の {} 個のティアしか表示されません。それ以降も動作するので、ここで編集してください。
+$MTFUI_Gradient_TintSection	色合い
+$MTFUI_Gradient_GlowSection	発光
+$MTFUI_Gradient_ColorsHelp	範囲の低い側(上、帯の左)から高い側への色です。2〜4色を等間隔に並べます。オフにすると、ティアはデフォルトの色のままです。
+$MTFUI_Gradient_SameAsTint	色合いと同じ
+$MTFUI_Gradient_RemoveColor	削除
+$MTFUI_Gradient_AddColor	色を追加
+$MTFUI_Gradient_Reverse	逆順
+$MTFUI_Gradient_Swap	入れ替え
+$MTFUI_Gradient_SwapTip	低い側と高い側の値を入れ替えます
+$MTFUI_Gradient_HealthBar	体力バー
+$MTFUI_Gradient_Tint	色合いを変える
+$MTFUI_Gradient_Emissive	発光色を変える
+$MTFUI_Gradient_Glow	発光の強さを段階的に変える
+$MTFUI_Gradient_GlowHelp	範囲の両端での発光の強さです。発光色はある程度の強さがあるときだけ見えます。レイヤーのその他の設定はデフォルトから取ります。
+$MTFUI_Gradient_LowEnd_Fmt	低い側 %.1f
+$MTFUI_Gradient_HighEnd_Fmt	高い側 %.1f
+$MTFUI_Gradient_Opacity	不透明度を段階的に変える
+$MTFUI_Gradient_LowEndPct_Fmt	低い側 %d%%
+$MTFUI_Gradient_HighEndPct_Fmt	高い側 %d%%
+$MTFUI_Gradient_PulseSection	パルス
+$MTFUI_Gradient_PulseHelp	範囲に沿ってパルスを変えます。体力が減ると速くなる鼓動のような使い方です。オフにすると、ティアはデフォルトのパルスのままです。ティアが変わると MTF がパルスをやり直すことがあるので、ティアを少なく広めにしたほうがなめらかに見えることがあります。
+$MTFUI_Gradient_PulseSpeed	速さを段階的に変える
+$MTFUI_Gradient_PulseDepth	深さを段階的に変える
+$MTFUI_Gradient_PulsePause	間隔を段階的に変える
+$MTFUI_Gradient_LowEndRate_Fmt	低い側 %.2f/秒
+$MTFUI_Gradient_HighEndRate_Fmt	高い側 %.2f/秒
+$MTFUI_Gradient_LowEndSec_Fmt	低い側 %.1f 秒
+$MTFUI_Gradient_HighEndSec_Fmt	高い側 %.1f 秒
+$MTFUI_Gradient_LowShape	低い側だけ別の波形にする
+$MTFUI_Gradient_LowShapeHelp	範囲の一番低い部分のティアはこの波形を使い、残りはデフォルトのままです。
+$MTFUI_Gradient_LowShapeUpTo_Fmt	下から %d%%
+$MTFUI_Gradient_PulseNoGlow	パルスは発光だけを変化させますが、デフォルトには発光の強さがありません。発光の強さの段階変化をオンにするか、デフォルトに発光を付けてください。
+$MTFUI_Gradient_EffectsSection	エフェクト
+$MTFUI_Gradient_EffectsHelp	すべてのティアにこれらのエフェクトを付け、スライダーと色を範囲に沿って変えます。例えば体力が減るにつれて RaceMenu の Actor scale を 100% から 150% にしたり、Hair color を茶から白にしたりできます。色は低い側の色から高い側の色へ混ざっていきます。メニューやその他の設定はすべてのティアで同じです。各ティアのエフェクトはそのティアが表示されている間に実行されるので、値はティアごとに段階的に変わります。RaceMenu のように独自のトランジションを持つエフェクトは、段階の間をなめらかにつなぎます。
+$MTFUI_Gradient_AddEffect	エフェクトを追加
+$MTFUI_Gradient_LowEndParam	低い側 {}
+$MTFUI_Gradient_HighEndParam	高い側 {}
+$MTFUI_Gradient_LowEndColor	低い側
+$MTFUI_Gradient_HighEndColor	高い側
+$MTFUI_Gradient_EffectsOnDefault	デフォルトにも付ける
+$MTFUI_Gradient_EffectsOnDefaultHelp	デフォルトはティアの外側、範囲の自分の側の端で表示されます。オンにすると、デフォルトにもその端の値で各エフェクトを付け、すでにある同じ種類のエフェクトを置き換えます。オフにするとデフォルトのエフェクトはそのままなので、ティアの外側ではエフェクトが止まります。
+$MTFUI_Gradient_TransitionHint	トランジションが短いので、色がティアごとに飛びます。1秒くらいにするとなめらかに変わります。
+$MTFUI_Gradient_SetTransition	トランジションを 1 秒にする
+$MTFUI_Gradient_Replaces	すべてのティアを置き換えます。デフォルトのタトゥーとエフェクトは残ります。「元に戻す」で戻せます。
+$MTFUI_Gradient_ReplacesWithDefaultEffects	すべてのティアを置き換えます。デフォルトはタトゥーと他のエフェクトを残し、上のエフェクトが付きます。「元に戻す」で戻せます。
+$MTFUI_Gradient_Create	ティアを作る
+$MTFUI_Toast_GradientMade	グラデーションティアを {} 個作りました。残すには保存してください。
+$MTFUI_Tiers_AddHelp	一番下にティアを追加します。MTF のメニューには {} 個のティアが表示され、MTF 自体は {} 個まで確認します (MagicTattoosFramework.ini の iMaxConditions)。
+$MTFUI_Tiers_AddFull	MTF が確認するのは最大 {} 個のティアです。増やすには Data/SKSE/Plugins/MagicTattoosFramework.ini の iMaxConditions を上げて、ゲームを再起動してください。
+$MTFUI_Header_Revert	保存時に戻す
+$MTFUI_Header_Undo	元に戻す
+$MTFUI_Header_Redo	やり直す
+$MTFUI_Header_Builtin	組み込みプリセット: 保存できる変更をするには複製してください。
+$MTFUI_Header_Name	名前
+$MTFUI_Header_RenameHelp	名前を変えてもファイル名は変わらないので、このプリセットを使っているものはそのまま動きます。
+$MTFUI_Header_NoGroup	グループなし
+$MTFUI_Header_Group	グループ
+$MTFUI_Header_GroupHelp	一覧でのこのプリセットのフォルダです。この UI だけが使い、MTF は無視します。
+$MTFUI_Options_Title	プリセットのオプション
+$MTFUI_Options_Transition	トランジション
+$MTFUI_Options_TransitionHelp	有効なティアが変わったときに、タトゥーの不透明度、色、発光をクロスフェードする秒数です。0 = すぐに切り替え。
+$MTFUI_Options_DeathOff	オフ
+$MTFUI_Options_DeathOverlay	オーバーレイ (フェードアウト)
+$MTFUI_Options_DeathEmissive	発光 (光るのをやめる)
+$MTFUI_Options_DeathInverted	反転 (一度沈んで戻る)
+$MTFUI_Options_OnDeath	死亡時
+$MTFUI_Options_OnDeathHelp	着用者が死んだときにタトゥーがどうなるかです。
+$MTFUI_Options_DeathFade	死亡時のフェード
+$MTFUI_Options_CopyJson	JSON としてコピー
+$MTFUI_Options_CopyJsonHelp	プリセット全体をクリップボードに入れます。共有したり、どこかに保管したりするためのものです。一般 > バックアップ から新しいプリセットとして貼り付けて戻せます。
+$MTFUI_Checks_Title	チェック
+$MTFUI_Checks_None	問題は見つかりませんでした
+$MTFUI_Checks_JumpTip	このティアを選んで、直す場所を表示します
+$MTFUI_Checks_MoveUp	上へ移動
+$MTFUI_Checks_Enable	有効にする
+$MTFUI_Describe_NotInstalled	{} (プラグイン未インストール)
+$MTFUI_Describe_NoTattoo	タトゥーなし
+$MTFUI_Describe_Missing	{} (見つからない)
+$MTFUI_Describe_FromDefault	{} (デフォルトから)
+$MTFUI_Describe_Otherwise	それ以外
+$MTFUI_Describe_Unused	未使用
+$MTFUI_Describe_When	着用者: {} のとき
+$MTFUI_Describe_JoinAnd	{}、かつ {}
+$MTFUI_Describe_JoinOr	{}、または {}
+$MTFUI_Describe_Slot	{}: {}
+$MTFUI_Describe_Tinted	{}、色合い {}
+$MTFUI_Describe_Glowing	{}、発光 {}
+$MTFUI_Describe_Pulsing	{}、毎秒 {:.2g} 回・{}% でパルス
+$MTFUI_Describe_EffectOne	{}、エフェクト {} 個
+$MTFUI_Describe_EffectMany	{}、エフェクト {} 個
+$MTFUI_Lint_Value	値
+$MTFUI_Lint_OutOfRange	{}: {} が {} で、{} から {} の範囲外です
+$MTFUI_Lint_NotAnOption	{0}: 「{1}」は {2} の選択肢にありません
+$MTFUI_Lint_BadFileName	ファイル名は英字、数字、「_」「-」の1〜32文字にしてください
+$MTFUI_Lint_NoDisplayName	表示名が空です。MTF はファイル名を表示します
+$MTFUI_Lint_NoCondition	{} には外見かエフェクトがありますが条件が無いので、有効になりません
+$MTFUI_Lint_PastLimit	{0} は MTF が確認する {1} 個のティアより後ろにあるので、有効になりません。MagicTattoosFramework.ini の iMaxConditions を上げてください。
+$MTFUI_Lint_Shadowed	{0} は有効になりません: 一覧で上にある {1} が常に先に一致します。上へ移動してください。
+$MTFUI_Lint_ConditionMissing	条件「{}」がインストールされていないので、このティアは有効になりません
+$MTFUI_Lint_ConditionDisabled	{0} は MTF で無効なので、「{1}」は真になりません
+$MTFUI_Lint_EmptyText	{}: テキストが空です。たいていは何にでも一致します
+$MTFUI_Lint_LookupEmpty	{0}: {1} が選ばれていないので、何もしません
+$MTFUI_Lint_LookupMissing	{0}: 「{1}」はこのゲームにありません。プラグインが外された可能性があります
+$MTFUI_Lint_PackMissing	タトゥーパック「{}」がインストールされていません
+$MTFUI_Lint_NoEntry	パックは選ばれていますがタトゥーが選ばれていないので、何も表示されません
+$MTFUI_Lint_EntryMissing	タトゥー「{0}」が {1} にありません
+$MTFUI_Lint_TextureMissing	テクスチャが見つかりません: {} (BSA の中にある可能性があります)
+$MTFUI_Lint_Overflow	{0} にはスロット{3}から{2}オーバーレイスロットが{1}個必要ですが、RaceMenu には {4} 個しかありません。skee64.ini でオーバーレイ数を増やすか、MTF の開始スロットを下げてください。
+$MTFUI_Lint_LayerTransparent	タトゥーのレイヤーが完全に透明です
+$MTFUI_Lint_AllTransparent	タトゥーのすべてのレイヤーが完全に透明です
+$MTFUI_Lint_NoPulseRate	パルスの深さは設定されていますが速さが 0 なので、パルスしません
+$MTFUI_Lint_WaveformMissing	波形「{}」がインストールされていません。MTF はなめらかなパルスで代用します
+$MTFUI_Lint_EffectMissing	エフェクト「{}」がインストールされていません
+$MTFUI_Lint_EffectDisabled	{0} は MTF で無効なので、「{1}」は実行されません
+$MTFUI_Lint_TooManyEffects	エフェクトが {0} 個を超えています。MTF の MCM には最初の {0} 個しか表示されません
+$MTFUI_Tattoos_Favorites	お気に入り
+$MTFUI_Tattoos_Recent	最近使ったもの
+$MTFUI_Tattoos_All	すべて
+$MTFUI_Tattoos_PackFilter	パック: {}
+$MTFUI_Tattoos_ShowFilter	表示: {}
+$MTFUI_Tattoos_AllCount	すべて ({})
+$MTFUI_Tattoos_FavoritesCount	お気に入り ({})
+$MTFUI_Tattoos_Packs	パック
+$MTFUI_Tattoos_PackCount	{} ({})
+$MTFUI_Tattoos_PackTip	{}\n部位: {}\n{}
+$MTFUI_Tattoos_NoPacks	MagicTattoosFramework/visuals にビジュアルパックが見つかりません。
+$MTFUI_Tattoos_Search	タトゥーを検索
+$MTFUI_Tattoos_ZoomTip	グリッドの上で Ctrl+マウスホイールでも拡大・縮小できます。
+$MTFUI_Tattoos_HideDetails	詳細を隠す
+$MTFUI_Tattoos_ShowDetails	詳細を表示
+$MTFUI_Tattoos_RemoveFilter	この絞り込みを外す
+$MTFUI_Tattoos_SearchChip	検索: {}
+$MTFUI_Tattoos_ClearAll	すべて解除
+$MTFUI_Tattoos_CountOne	タトゥー {} 個
+$MTFUI_Tattoos_CountMany	タトゥー {} 個
+$MTFUI_Tattoos_UsedByOne	{} 個のプリセットで使用中
+$MTFUI_Tattoos_UsedByMany	{} 個のプリセットで使用中
+$MTFUI_Tattoos_Choosing	{} のタトゥーを選択中: ダブルクリックで選ぶか、
+$MTFUI_Tattoos_CancelChoosing	キャンセル
+$MTFUI_Tattoos_NoFavorites	お気に入りはまだありません。タトゥーを選んで星をクリックしてください。
+$MTFUI_Tattoos_NoMatch	一致するものがありません。
+$MTFUI_Tattoos_NewPresetItem	このタトゥーから新しいプリセット...
+$MTFUI_Tattoos_Unfavorite	お気に入りから外す
+$MTFUI_Tattoos_Favorite	お気に入り
+$MTFUI_Tattoos_SelectHint	タトゥーを選ぶと、大きく表示したり、使っているプリセットを確認したり、ティアに設定したりできます。
+$MTFUI_Tattoos_ShownWith	{} の色で表示しています。
+$MTFUI_Tattoos_UseFor	{} に使う
+$MTFUI_Tattoos_OpenPresetFirst	このタトゥーを使うにはプリセットを開いてください。
+$MTFUI_Tattoos_Subject	題材
+$MTFUI_Tattoos_Style	スタイル
+$MTFUI_Tattoos_Placement	位置
+$MTFUI_Tattoos_Layers	レイヤー
+$MTFUI_Tattoos_UnusedByPresets	どのプリセットでも未使用
+$MTFUI_Tattoos_TextureFiles	テクスチャファイル
+$MTFUI_Tattoos_NewPresetTitle	タトゥーから新しいプリセット
+$MTFUI_Tattoos_DefaultLook	デフォルトの外見: {} ({})
+$MTFUI_Tattoos_UnsavedWarning	開いているプリセットの未保存の変更をどうするか確認されます。
+$MTFUI_Spells_Intro	Magic Tattoos Spellbook の呪文です。それぞれ、当たった相手にプリセットを呪いか祝福として付けます。プレイ中の効果はプリセットのティアのエフェクトで決まります。保存してから、このキャラクターに覚えさせたい呪文を習得してください。
+$MTFUI_Spells_Save	呪文を保存
+$MTFUI_Spells_Revert	保存時に戻す
+$MTFUI_Spells_Unsaved	未保存の変更
+$MTFUI_Spells_ColPreset	プリセット
+$MTFUI_Spells_ColCasting	詠唱と系統
+$MTFUI_Spells_ColCostOnly	コスト
+$MTFUI_Spells_DispelSection	解呪
+$MTFUI_Spells_SpellsSection	タトゥー呪文
+$MTFUI_Spells_New	+ 新しい呪文
+$MTFUI_Spells_Count	{1} 個中 {0} 個の呪文
+$MTFUI_Spells_Remove	削除
+$MTFUI_Spells_RemoveTip	この呪文を消します。保存すると、このキャラクターが習得していれば忘れます。
+$MTFUI_Spells_DefaultName	タトゥー呪文 {}
+$MTFUI_Spells_DispelDefaultName	タトゥー解呪
+$MTFUI_Spells_DispelAbout	これらの呪文がターゲットに付けたタトゥーを、永続のものも含めてすべて外します。他の方法で付けたプリセットは残ります。
+$MTFUI_Spells_NoPreset	(プリセットなし)
+$MTFUI_Spells_PresetMissing	このプリセットはもう存在しません
+$MTFUI_Spells_CastSelf	自分
+$MTFUI_Spells_CastSelfChannel	自分、集中
+$MTFUI_Spells_CastTouch	接触、集中
+$MTFUI_Spells_CastRanged	遠隔
+$MTFUI_Spells_Alteration	変性
+$MTFUI_Spells_Conjuration	召喚
+$MTFUI_Spells_Destruction	破壊
+$MTFUI_Spells_Illusion	幻惑
+$MTFUI_Spells_Restoration	回復
+$MTFUI_Spells_Hex	呪い
+$MTFUI_Spells_HexTip	攻撃として扱われます。隠密中で見つかっていなければ、印は静かに付き、相手は誰がやったか分かりません。
+$MTFUI_Spells_Blessing	祝福
+$MTFUI_Spells_BlessingTip	攻撃として扱われず、犯罪にもなりません。
+$MTFUI_Spells_Cost_Fmt	マジカ %d
+$MTFUI_Spells_CostPerSecond_Fmt	毎秒マジカ %d
+$MTFUI_Spells_CostTip	系統のコスト軽減パークを適用する前の値です。Ctrl+クリックで値を入力できます。
+$MTFUI_Spells_Permanent	永続
+$MTFUI_Spells_PermanentTip	解呪で外すか着用者が死ぬまで、タトゥーが残ります。
+$MTFUI_Spells_Decay_Fmt	%.0f 秒持続
+$MTFUI_Spells_DecayTip	当たってからタトゥーが残る時間です。もう一度かけると時間がやり直しになります。
+$MTFUI_Spells_DecayChannelTip	集中が終わってからタトゥーが残る時間です。集中している間はずっと付いています。
+$MTFUI_Spells_NoGame	呪文を習得するにはゲームをロードしてください
+$MTFUI_Spells_Reading	読み込み中...
+$MTFUI_Spells_Known	習得済み
+$MTFUI_Spells_NotKnown	未習得
+$MTFUI_Spells_Learn	習得
+$MTFUI_Spells_Forget	忘れる
+$MTFUI_Spells_LearnNeedsPreset	先にプリセットを選んで保存してください。
+$MTFUI_Spells_LearnNeedsSave	先に変更を保存してください。
+$MTFUI_Spells_DuplicatePreset	呪文 {} と同じプリセット
+$MTFUI_Spells_DuplicatePresetTip	2つの呪文で同じプリセットを使えますが、タトゥーは最後にかけたほうのものになります。外れるのはその呪文のタイマーか解呪によってです。
+$MTFUI_Toast_SpellsSaved	呪文を保存しました
+$MTFUI_Toast_SpellsSaveFailed	呪文を保存できませんでした: {}
+$MTFUI_Toast_SpellLearned	{} を習得しました。魔法メニューから装備してください。
+$MTFUI_Toast_SpellForgotten	{} を忘れました
+$MTFUI_Toast_SpellForgottenOne	プリセットが外された呪文を1つ忘れました。また習得したら魔法メニューから装備してください。
+$MTFUI_Toast_SpellForgottenN	プリセットが外された呪文を {} 個忘れました。
+$MTFUI_Toast_SpellSwappedOne	詠唱の種類が変わりました: 魔法メニューから呪文を装備し直してください (お気に入りとホットキーは解除されました)。
+$MTFUI_Toast_SpellSwappedN	{} 個の呪文の詠唱の種類が変わりました: 魔法メニューから装備し直してください (お気に入りとホットキーは解除されました)。
