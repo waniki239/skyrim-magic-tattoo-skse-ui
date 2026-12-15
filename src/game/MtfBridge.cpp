@@ -620,7 +620,10 @@ namespace mtfui::game {
         const std::string file = std::string("MagicTattoosFramework/") + (builtin ? "presets_builtin/" : "presets/") + name;
         const bool reloadEditor = !builtin && model::IEquals(snap_.mcmEditing, name);
         done = Guarded(std::move(done));
-        RunOnGame([this, file, name, reloadEditor, done = std::move(done)]() mutable {
+        RunOnGame([this, file, name, builtin, reloadEditor, done = std::move(done)]() mutable {
+            // MTF rebuilds its cache from the file as it is now; remember which version that is (see
+            // DropChangedPresetCaches).
+            WriteStamp(name, builtin);
             CallStatic(
                 "JsonUtil", "Unload",
                 [this, name, reloadEditor, done = std::move(done)](const RE::BSScript::Variable&) mutable {
@@ -651,17 +654,72 @@ namespace mtfui::game {
         });
     }
 
-    void MtfBridge::DropPresetCaches(std::vector<std::pair<std::string, bool>> presets) {
+    void MtfBridge::SetPresetRoot(std::filesystem::path root) {
+        presetRoot_ = std::move(root);
+    }
+
+    std::string MtfBridge::PresetFileStamp(const std::string& name, bool builtin) const {
+        if (presetRoot_.empty()) {
+            return {};
+        }
+        const auto path = presetRoot_ / (builtin ? "presets_builtin" : "presets") / (name + ".json");
+        std::error_code ec;
+        const auto time = std::filesystem::last_write_time(path, ec);
+        if (ec) {
+            return {};
+        }
+        const auto size = std::filesystem::file_size(path, ec);
+        if (ec) {
+            return {};
+        }
+        return std::to_string(time.time_since_epoch().count()) + ":" + std::to_string(size);
+    }
+
+    std::string MtfBridge::StampKey(const std::string& name, bool builtin) {
+        return std::string("mtfui.cachestamp.") + (builtin ? "builtin." : "user.") + name;
+    }
+
+    void MtfBridge::WriteStamp(const std::string& name, bool builtin) {
+        if (!quest_) {
+            return;
+        }
+        const auto stamp = PresetFileStamp(name, builtin);
+        if (stamp.empty()) {
+            return;
+        }
+        RE::TESForm* holder = quest_;
+        CallStatic("StorageUtil", "SetStringValue", {}, std::move(holder), RE::BSFixedString(StampKey(name, builtin)),
+            RE::BSFixedString(stamp));
+    }
+
+    void MtfBridge::DropOne(const std::string& name, bool builtin) {
+        const std::string file = std::string("MagicTattoosFramework/") + (builtin ? "presets_builtin/" : "presets/") + name;
+        CallStatic("JsonUtil", "Unload", {}, RE::BSFixedString(file), false, false);
+        CallMethod(quest_, kMainQuestScript, "_invalidateScratchCache", {}, RE::BSFixedString(name));
+        WriteStamp(name, builtin);
+    }
+
+    void MtfBridge::DropChangedPresetCaches(std::vector<std::pair<std::string, bool>> presets) {
         if (!quest_ || presets.empty()) {
             return;
         }
         RunOnGame([this, presets = std::move(presets)] {
             for (const auto& [name, builtin] : presets) {
-                const std::string file = std::string("MagicTattoosFramework/") + (builtin ? "presets_builtin/" : "presets/") + name;
-                CallStatic("JsonUtil", "Unload", {}, RE::BSFixedString(file), false, false);
-                CallMethod(quest_, kMainQuestScript, "_invalidateScratchCache", {}, RE::BSFixedString(name));
+                const auto stamp = PresetFileStamp(name, builtin);
+                RE::TESForm* holder = quest_;
+                CallStatic(
+                    "StorageUtil", "GetStringValue",
+                    [this, name, builtin, stamp](const RE::BSScript::Variable& r) {
+                        const std::string stored = r.IsString() ? std::string(r.GetString()) : std::string{};
+                        if (!stamp.empty() && stored == stamp) {
+                            return;  // MTF's cache in this save follows the file as it is now
+                        }
+                        logger::info("Preset {} changed since this save's cache was made; dropping MTF's cached copy", name);
+                        DropOne(name, builtin);
+                    },
+                    std::move(holder), RE::BSFixedString(StampKey(name, builtin)), RE::BSFixedString(""));
             }
-            logger::info("Dropped MTF's cached copies of {} preset(s)", presets.size());
+            logger::info("Checked MTF's cached copies of {} preset(s) against their files", presets.size());
         });
     }
 

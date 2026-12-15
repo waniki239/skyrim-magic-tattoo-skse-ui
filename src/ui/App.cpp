@@ -210,6 +210,7 @@ namespace mtfui::ui {
 
     void App::ReloadAll() {
         cat.Load(paths.mtfRoot);
+        game::MtfBridge::Get().SetPresetRoot(paths.mtfRoot);
         // Every menu open reloads; only log a broken file again once something changed.
         static std::vector<std::string> logged;
         if (cat.loadErrors != logged) {
@@ -1015,14 +1016,15 @@ namespace mtfui::ui {
         slotUsage_.reset();
         slotUsageBusy_ = false;
         // MTF's scratch cache is in the co-save: this save may have brought back older copies of the presets
-        // than the files on disk. Drop them before anything re-applies a preset (the live preview cleanup below).
+        // than the files on disk. Drop those before anything re-applies a preset (the live preview cleanup below).
+        // Only presets whose file changed since the cache was made are dropped; the rest keep their cache.
         {
             std::vector<std::pair<std::string, bool>> presets;
             presets.reserve(library.size());
             for (const auto& info : library) {
                 presets.emplace_back(info.name, info.builtin);
             }
-            game::MtfBridge::Get().DropPresetCaches(std::move(presets));
+            game::MtfBridge::Get().DropChangedPresetCaches(std::move(presets));
         }
         game::LivePreview::Get().Cleanup();
         holdWanted_ = 0;

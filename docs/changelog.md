@@ -1,5 +1,10 @@
 # Changelog
 
+Version 1.9.7
+
+Fix: loading a save no longer drops MTF's cached copy of every library preset. Only presets whose file changed since the cache was made are dropped (the plugin stores each file's write time and size next to MTF's cache in the co-save, so an earlier save still can't bring an older copy back). Re-reading every applied preset from JSON on each load could take close to a minute on Open Papyrus, and the tattoos showed white until it finished.
+
+
 Version 1.9.6
 
 Fix: Apply to target used MTF's cached copy of the preset, which can be older than the file (after loading an earlier save, a paste, a backup restore or a hand edit). Apply now drops MTF's and PapyrusUtil's cached copies first, as Save does, and re-applies a preset the target is already wearing so it shows the file as it is now.

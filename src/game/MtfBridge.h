@@ -59,10 +59,15 @@ namespace mtfui::game {
         // Empties the preset loaded in MTF's MCM (the MTF preset) as the MCM's "New preset" does,
         // and repacks the presets applied to the player into the slots it held. The preset's file stays on disk.
         void ClearMcmPreset(std::function<void()> done);
-        // Drops MTF's scratch cache and PapyrusUtil's in-memory copy of each preset (name, builtin), as
-        // PresetChanged does but for many at once and without waiting. Used on game load: the scratch cache
-        // lives in the co-save, so an earlier save brings back older copies than the files on disk.
-        void DropPresetCaches(std::vector<std::pair<std::string, bool>> presets);
+        // Where MTF's preset folders live on disk (…/StorageUtilData/MagicTattoosFramework). Set once at startup.
+        void SetPresetRoot(std::filesystem::path root);
+        // Used on game load. MTF's scratch cache lives in the co-save, so an earlier save can bring back older
+        // copies than the files on disk. Each time this plugin drops a preset's cache it stores the file's
+        // stamp (write time and size) next to it in the co-save; here, only the presets whose file no longer
+        // matches the stored stamp get their scratch cache and PapyrusUtil copy dropped. Unchanged presets keep
+        // their cache, so loading a save doesn't make MTF re-read every applied preset from JSON (slow on
+        // Papyrus VMs that run natives on the update thread, such as Open Papyrus).
+        void DropChangedPresetCaches(std::vector<std::pair<std::string, bool>> presets);
         // Reads overlay occupancy for actor (player or NPC). The MCM start block is only filled for the player.
         void ReadSlotUsage(RE::FormID actor, std::function<void(SlotUsage)> done);
         void ReloadVisualPacks();
@@ -169,6 +174,14 @@ namespace mtfui::game {
         static int Session();  // changes with every NewSession
 
     private:
+        // "<write time>:<size>" of the preset's file, or "" when it can't be read.
+        std::string PresetFileStamp(const std::string& name, bool builtin) const;
+        static std::string StampKey(const std::string& name, bool builtin);
+        // Records that MTF's cache of the preset now follows the file as it is. Game thread.
+        void WriteStamp(const std::string& name, bool builtin);
+        void DropOne(const std::string& name, bool builtin);
+
+        std::filesystem::path presetRoot_;
         RE::TESQuest* quest_ = nullptr;
         RE::TESQuest* mcmQuest_ = nullptr;
         MtfSnapshot snap_;
